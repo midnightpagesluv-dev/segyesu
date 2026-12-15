@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08110c">
-<meta name="description" content="세계수가 깨어난 날, 다섯 숲의 열 명의 엘프가 찾아왔다.">
+<meta name="description" content="세계수가 깨어난 날, 다섯 숲의 열 명의 엘프가 당신을 제 숲으로 데려가려 한다.">
 <title>뿌리의 정원</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/diphylleia@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hahmlet@5/300.css">
@@ -120,9 +120,9 @@ body.scened .willow-bg,body.scened .aura,body.scened .ground{opacity:0!important
 .banners img{width:100%;display:block;aspect-ratio:1536/500;object-fit:cover;transition:transform 1.2s ease,filter .6s}
 .banners button:hover img,.banners button:focus-visible img{transform:scale(1.035);filter:brightness(1.06)}
 .banners .bh{font:12px var(--serif);color:#9fb6a5;text-align:center;margin:0 0 -4px;letter-spacing:.08em}
-.film{max-width:900px;margin:34px auto 6px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #f2ffd633,0 14px 34px #0007;background:#0d1a12}
-.film video{width:100%;display:block;aspect-ratio:1704/1152;object-fit:cover}
-.film-cap{text-align:center;font:12px var(--serif);color:#9fb6a5;letter-spacing:.08em;margin:8px 0 0}
+#coverVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1.6s ease}
+#coverVid.on{opacity:.6}
+#cover::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 50%,#06100a55 0%,#06100ad9 100%)}
 .roster button{border:0;border-bottom:1px solid transparent;background:none;padding:6px 2px;font:16px var(--title);color:var(--muted);transition:.25s}
 .roster button i{font-style:normal;color:var(--tc);margin-right:6px;text-shadow:0 0 8px var(--tc)}
 .roster button:hover{color:var(--glow);border-color:var(--tc)}
@@ -170,6 +170,16 @@ body.scened .willow-bg,body.scened .aura,body.scened .ground{opacity:0!important
 .tree-hero img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
 .whisper{display:block;margin:6px auto 0;border:0;background:none;text-align:center}
 .whisper small{display:block;margin-top:8px;font:17px var(--hand);color:var(--muted)}
+.lore{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;text-align:left;margin:10px auto;max-width:440px;font-size:13px;line-height:1.7}.lore dt{color:var(--tc);font-weight:600;white-space:nowrap}.lore dd{margin:0;color:var(--muted);word-break:keep-all}.forest .note{font-style:italic;color:var(--faint)!important}
+.facts.daily{margin:6px 0;font-size:13.5px}.facts.daily dd{word-break:keep-all}
+.lodges{max-width:760px;margin:20px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.lodges>div{border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);border-radius:8px;padding:12px 14px;background:#0d1a1299}.lodges b{display:block;color:var(--tc);font:600 14px var(--serif)}.lodges span{font-size:13px;color:var(--muted)}
+.dayline{max-width:760px;margin:16px auto 0;display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:10px;text-align:center}.dayline>div{border:1px solid #c9f27e33;border-radius:8px;padding:12px 8px;background:#0d1a1299}.dayline i{display:block;font:italic 12px var(--serif);color:var(--faint);letter-spacing:.2em}.dayline b{display:block;font:600 16px var(--serif);color:var(--text);margin:4px 0}.dayline span{font-size:12px;color:var(--muted);word-break:keep-all}.dayline .noon{border-color:#f4e59a88;box-shadow:0 0 18px #f4e59a22}.dayline .noon b{color:#f6e7a0}
+.gnote{max-width:620px;margin:16px auto 0;font-size:14px;line-height:1.95;color:var(--muted);word-break:keep-all;text-align:center}
+.trel{max-width:620px;margin:20px auto 0;display:grid;gap:8px}.trel>div{display:grid;grid-template-columns:auto auto auto 1fr;gap:8px;align-items:baseline;border-bottom:1px dashed var(--line);padding:6px 4px}.trel b{font:600 14px var(--serif);color:var(--glow)}.trel em{color:var(--faint);font-style:normal}.trel span{font-size:13.5px;color:var(--muted);word-break:keep-all}
+.pops{max-width:520px;margin:24px auto 0}.pops h4{text-align:center;font:600 14px var(--serif);color:var(--faint);letter-spacing:.2em;margin:0 0 10px}.pops>div{display:grid;grid-template-columns:72px 1fr 40px;align-items:center;gap:10px;margin:6px 0;font-size:13px}.pops span{color:var(--tc)}.pops i{display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--tc),transparent);box-shadow:0 0 10px var(--tc)}.pops em{font-style:normal;color:var(--muted);text-align:right}
+.beyond{max-width:620px;margin:24px auto 0;border:1px solid #9fd0ca55;border-radius:8px;padding:14px 18px;background:#0b1a1a99}.beyond b{color:#9fd0ca;font:600 15px var(--serif)}.beyond p{margin:6px 0 0;font-size:14px;line-height:1.9;color:var(--muted);word-break:keep-all}
+@media(max-width:520px){.trel>div{display:block}.trel em{margin:0 6px}.trel span{display:block;margin-top:2px}.dayline{grid-template-columns:1fr}}
+.keeper{max-width:760px;margin:26px auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}.keeper>div{border:1px solid #c9f27e44;border-radius:8px;padding:16px 18px;background:linear-gradient(#0d1e15cc,#08140ecc);box-shadow:0 0 24px #c9f27e12}.keeper b{display:block;font:600 16px var(--serif);color:var(--glow);margin-bottom:6px}.keeper p{font-size:14px;line-height:1.9;color:var(--muted);margin:0;word-break:keep-all}.keeper .warn{border-color:#f0c86a66}.keeper .warn b{color:#f6e7a0}
 .prose{max-width:620px;margin:30px auto 0;font-size:15.5px;line-height:2.1;color:var(--text);word-break:keep-all}
 .prose p{margin:0 0 16px}.prose b{font-weight:600;color:var(--glow)}
 .divider{display:block;width:180px;margin:36px auto;color:#9fcf9f}
@@ -178,6 +188,7 @@ body.scened .willow-bg,body.scened .aura,body.scened .ground{opacity:0!important
 .forest .strip{display:block;aspect-ratio:3.17/1;border-radius:4px;overflow:hidden;margin-bottom:12px;box-shadow:0 0 0 1px #f2ffd633,0 10px 24px #0005;position:relative;background:#0d1a12}.forest .strip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}.forest:hover .strip img{transform:scale(1.06)}
 .forest .g{font:44px/1 var(--title);color:var(--tc);text-shadow:0 0 14px var(--tc),0 0 2px #fff}
 .forest h3{font:400 22px var(--title);margin:10px 0 2px}.forest h3 small{display:block;font:19px var(--script);color:var(--faint);margin-top:2px}
+.want{border:1px solid color-mix(in srgb,var(--tc,#c9f27e) 45%,transparent);border-radius:6px;padding:8px 12px!important;color:var(--text)!important;background:#0d1a1299}.want b{display:block;font:600 11.5px var(--serif);letter-spacing:.14em;color:var(--tc,#c9f27e);margin-bottom:2px}
 .forest p{font-size:13.5px;line-height:1.85;color:var(--muted);margin:8px 0;word-break:keep-all}
 .forest .who{display:flex;justify-content:center;gap:14px}.forest .who button{border:0;border-bottom:1px solid var(--tc);background:none;font:16px var(--title);padding:3px 1px;color:var(--text)}
 .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto;text-align:center}
@@ -277,6 +288,7 @@ body.scened .willow-bg,body.scened .aura,body.scened .ground{opacity:0!important
 <div class="grain" aria-hidden="true"></div>
 
 <section id="cover" aria-label="입구">
+ <video id="coverVid" muted playsinline autoplay preload="auto" poster="assets/img/cover.webp" aria-hidden="true"></video>
  <div class="cover-title"><span class="c-script">the garden of the world tree</span><h1 id="tomeTitle">뿌리의 정원</h1><span class="c-hand">다섯 숲, 열 명의 엘프</span></div>
  <div class="gate" id="gate"><div class="gate-glow"></div><div class="door l" id="doorL"></div><div class="door r" id="doorR"></div></div>
  <div class="cover-acts">
@@ -346,7 +358,7 @@ const CHARACTERS=[
  flower:{name:'흑장미',p:'#4a3866',c:'#c6a2ff',n:7},medium:'다크의 손끝',memo:'어둠 속에서 손끝으로 외워 둔 온도. 지루할 틈이 없었구나. 이상한 일이지.'},
 {id:'born',name:'보른',tribe:'dark',icon:'✦',age:520,height:191,job:'다크엘프 영주의 호위기사',tags:['과묵','충직','자기부정'],c:'#cfcbe0',
  personality:'과묵하고 성실한 호위기사. 스스로의 욕망을 부정하고 자신을 낮추는 경향이 있습니다.',
- appearance:'잿빛 피부, 한쪽 눈을 덮는 짧은 먹빛 흑발, 끝이 잘린 왼쪽 귀. 검은 공막에 탁한 시트린 눈, 넓은 어깨의 전사 체격, 왼쪽 목을 비스듬히 가로지르는 하얀 옛 흉터.',
+ appearance:'잿빛 피부, 한쪽 눈을 덮는 짧은 먹빛 흑발, 끝이 잘린 왼쪽 귀. 검은 공막에 탁한 시트린 눈, 넓은 어깨의 전사 체격, 왼쪽 목을 비스듬히 가로지르는 하얀 옛 흉터. 무광 흑갑주와 가죽 팔보호대.',
  voice:'극도로 짧은 존댓말. 질문에는 말보다 행동으로 답하는 경우가 많습니다.',nickname:'꽃지기님',likes:'고양이 · 몰래 먹는 단것',dislikes:'칭찬 · 밝은 옷',goal:'이즈메어에게 진 빚을 갚는 것을 중요하게 생각합니다.',relation:'이즈메어를 지키는 호위기사. 두 사람은 주인과 호위의 관계입니다.',attraction:'보이지 않는 곳에 머물던 기사가 어떤 사람 앞에서는 자신을 드러내고 싶어 합니다.',
  flower:{name:'물망초',p:'#9fbdf0',c:'#fff1a8',n:5},medium:'다크의 손끝',memo:'…닿지 않았습니다. 닿을 뻔했습니다. 보고 끝.'},
 {id:'mirean',name:'미레안',tribe:'moon',icon:'☾',age:700,height:185,job:'문엘프 대점성술사',tags:['느긋','다정','시간감각'],c:'#d4dff0',
@@ -385,7 +397,7 @@ const SITE={
  crackLink:'https://share.crack.wrtn.ai/gqluxcx',                       // 크랙 작품 주소
  img:{
   logo:'assets/img/logo.png',
-  cover:'',                           // 전체 배경 그림 (비우면 기본 정원 배경)
+  cover:'assets/img/cover.webp',
   map:'assets/img/map.webp',
   tree:'assets/img/places/garden.webp',
   elf:id=>`assets/img/elves/${id}.webp`,
@@ -434,13 +446,31 @@ const REL=[
  ['mirean','born','밤마다 말없이 같은 달을 보는 사이.'],
  ['born','mirean','…말이 없어도 되는 분입니다.']
 ];
+const LORE={
+ high:{magic:'언령 — 정확한 고대어로 일으키는 마법',trait:'격식·혈통·기록을 중히 여기고, 감정을 드러내는 건 품위 없다 여겨요.',spirit:'바람 정령',food:'흰 빵 · 꽃잎 설탕절임 · 꿀술. 식사가 곧 의례예요.',lodge:'흰 대리석 서고형 별채',pop:30000},
+ wood:{magic:'생장 마법 · 동물과의 교감',trait:'자유롭고 공동체적이에요. 축제와 음식을 사랑하고, 감정 표현이 가장 솔직해요.',spirit:'반딧불 요정 · 나무 정령',food:'사냥 고기 · 버섯 · 열매 · 군밤 · 꿀. 가장 잘 먹는 종족이에요.',lodge:'나무 부엌이 딸린 별채',pop:80000,note:'세계수를 마지막으로 돌본 이가 우드엘프였대요.'},
+ dark:{magic:'그림자·감각 마법 — 어둠 속에서 촉감으로 읽어요',trait:'바깥엔 경계하고 충성과 계약을 중히 여겨요. 한번 마음을 주면 끝까지 가요.',spirit:'버섯 정령 · 수정 동굴 마수',food:'지하 버섯 · 동굴 물고기 · 이끼빵 · 흑자두 발효주',lodge:'커튼을 친 수정 장식 별채',pop:20000},
+ moon:{magic:'점성술·달빛 마법 — 달의 주기에 따라 힘이 차고 빠져요',trait:'학자이자 예언자의 종족. 조용하고 신비로우며, 시간 감각이 가장 느려요.',spirit:'별빛 정령',food:'거의 안 먹어요. 이슬 · 달빛 쬔 우유 · 별가루 결정. 끼니를 자주 잊어요.',lodge:'지붕에 관측대가 있는 별채',pop:4000},
+ sea:{magic:'노래로 파도와 바람을 움직이는 마법',trait:'항해·교역·음악의 종족. 쾌활하고 직설적이며, 가문 경쟁이 치열해요.',spirit:'물거품 정령',food:'해산물 · 해초 · 코코넛 · 교역 향신료',lodge:'해먹이 걸린 바닷가풍 별채',pop:50000,note:'원래는 숲의 엘프였다가 바다로 쫓겨났대요. 이유는 알려지지 않았어요.'}
+};
+const DAILY={ael:{outfit:'발목까지 오는 은빛 흰 튜닉, 은잎 서클릿, 은잎 브로치로 여민 얇은 망토',day:'새벽엔 집무, 밤엔 기록',hobby:'고대어 필사',love:'평생 한 번의 맹세',habit:'펜 굴리기 · 손등 키스',fam:'부왕 · 왕세자인 형'},
+karel:{outfit:'연보라 긴 튜닉, 느슨한 허리끈, 흘러내리는 회색 망토, 깃펜 꽂은 작은 가죽 필통',day:'문서 처리 · 정원 산책',hobby:'체스 · 소문 수집',love:'게임이라고 하지만, 지는 게 무섭다',habit:'안경 밀어 올리기 · 꽃지기 머리카락 만지작거리기',fam:'서기관 가문의 어머니'},
+okren:{outfit:'가죽 조끼',day:'새벽엔 사냥, 저녁엔 부엌',hobby:'목공',love:'매일 밥 챙겨 주는 것',habit:'머리 쓰다듬기 · 옷깃 여며 주기',fam:'사냥대원들 · 장로 할머니'},
+sorel:{outfit:'풀어헤친 셔츠, 손목에서 등까지 이어진 덩굴 문신',day:'정원 가꾸기 · 밤 산책 · 화분 가득한 온실',hobby:'희귀한 꽃 모으기',love:'사랑은 머무는 것. 그래서 못 한다',habit:'손가락 걸기 · 휘파람 · 꽃 꺾어 건네기'},
+ize:{outfit:'흐르는 검은 로브와 수정 장신구',day:'낮엔 그늘에서 졸고, 밤에 움직인다',hobby:'수정 세공',love:'질리지 않는 것',habit:'손끝으로 표면 쓸기 · 손끝으로 꽃지기 얼굴 더듬기',fam:'수정궁 원로들'},
+born:{outfit:'무광 흑갑주, 경계할 때만 올리는 케이프',day:'이즈메어 경호 · 새벽 검술',hobby:'수정 화분 가꾸기',love:'사랑받을 자격이 없다고 여긴다',habit:'허락 없이는 만지지 않는다 · 그림자로 감싼다 · 문가에 서 있기'},
+mirean:{outfit:'별무늬 로브를 겹겹이',day:'밤새 관측, 낮에는 잠',hobby:'별자리에 이름 짓기',love:'시간을 잊게 하는 것',habit:'꽃지기 손등에 별자리 그리기 · 서서 졸기'},
+tiel:{outfit:'단추가 엇갈린 연구복',day:'실험실 · 스승 깨우기',hobby:'마도구 만들기',love:'비합리적이라고 하지만, 첫사랑',habit:'소매 잡아당기기 · 손가락으로 계산하며 중얼거리기'},
+maro:{outfit:'민소매에 맨발, 귀 피어싱',day:'항해 · 배 수리',hobby:'낚시',love:'직진',habit:'어깨동무 · 번쩍 들어서 빙글 · 노래 흥얼거리기',fam:'선원들 · 선장 할아버지'},
+saphir:{outfit:'목까지 오는 청회색 상의, 한쪽 어깨에 걸친 비늘무늬 천',day:'교역 서신 · 장부 쓰기',hobby:'아무에게도 말하지 않은 취미가 하나 있다',love:'지켜야 할 계약',habit:'동전 굴리기 · 손을 잡고 엄지로 손등 쓸기',fam:'상단을 이끄는 어머니'}};
+const TRIBE_REL=[['하이','다크','앙숙 — 추방한 쪽과 당한 쪽'],['하이','문','학문 동맹. 서로를 은근히 깔봐요'],['우드','바다','교역으로 다진 친분'],['우드','하이','우드는 하이를 답답한 귀족 취급해요'],['문','다크','밤의 종족끼리의 동질감'],['바다','다크','교류가 거의 없어요. 서로를 신기해해요']];
 const PLACES=[
- {id:'garden',name:'뿌리의 정원',en:'Root Garden',x:300,y:300,desc:'세계수의 뿌리가 뻗은 중립 지대. 다섯 숲의 사절 열 명이 꽃지기를 보좌하기 위해 머무는 곳이에요.',people:[]},
- {id:'high',name:'은월궁',en:'High Court',x:300,y:118,desc:'하이엘프의 궁정. 격식과 의전의 땅이자, 오래된 기록이 잠들어 있는 곳이에요.',people:['ael','karel']},
- {id:'moon',name:'달의 탑',en:'Lunar Spire',x:478,y:196,desc:'별과 달을 읽는 문엘프의 탑. 꼭대기에는 높은 곳을 무서워하는 마도학자가 살아요.',people:['mirean','tiel']},
- {id:'sea',name:'진주 항구',en:'Pearl Harbor',x:468,y:430,desc:'파도 가문과 진주상단이 맞서는 바다엘프의 항구. 먼 바다에는 가라앉고 있는 섬이 있어요.',people:['maro','saphir']},
- {id:'dark',name:'수정궁',en:'Crystal Hollow',x:146,y:440,desc:'지하 깊은 곳, 어둠 속에서 스스로 빛나는 다크엘프의 궁. 햇빛은 닿지 않아요.',people:['ize','born']},
- {id:'wood',name:'고목의 숲',en:'Old Wood',x:126,y:206,desc:'우드엘프의 사냥터이자 정원. 시들어 가는 고목과 가장 오래 사는 나무가 함께 자라요.',people:['okren','sorel']}
+ {id:'garden',name:'뿌리의 정원',en:'Root Garden',x:300,y:300,desc:'세계수가 선 중립 지대. 다섯 숲 양식의 별채와 함께 쓰는 식당·온실이 있고, 사절 열 명과 꽃지기가 함께 지내요.',people:[]},
+ {id:'high',name:'은월궁',en:'Silvermoon Court',x:300,y:118,desc:'백자작나무 숲 위의 흰 대리석 궁정. 정확한 고대어로 마법을 일으키는 언령의 종족이 살아요. 격식과 혈통, 기록을 무엇보다 중히 여겨요.',want:'세계수 아래 원래 왕좌가 있었다고 믿어요. 꽃지기가 머무는 것이 곧 정통성의 증거예요.',people:['ael','karel']},
+ {id:'moon',name:'달그림자 탑',en:'Moonshadow Spire',x:478,y:196,desc:'밤이 긴 고원의 별빛 정원. 별과 달을 읽는 점성술사들의 탑이에요. 별자리에는 꽃지기가 올 것이 예언되어 있었대요.',want:'별자리에 적힌 예언, 꽃지기가 온 그다음 줄을 알고 싶어 해요.',people:['mirean','tiel']},
+ {id:'sea',name:'조수의 섬들',en:'Tidal Isles',x:468,y:430,desc:'산호초 군도와 수상 마을. 노래로 파도와 바람을 움직이는 바다엘프의 땅이에요. 지금 바다가 조금씩 섬을 삼키고 있어요.',want:'세계수의 뿌리가 해안선을 붙잡아, 가라앉는 섬을 지켜 주길 바라요.',people:['maro','saphir']},
+ {id:'dark',name:'수정궁',en:'Crystal Hollow',x:146,y:440,desc:'지하 깊은 동굴 도시. 스스로 빛나는 수정과 버섯 숲 사이로 햇빛은 닿지 않아요. 한번 마음을 주면 끝까지 가는 종족이에요.',want:'꽃지기와 함께라면 지상으로 나갈 명분이 생겨요.',people:['ize','born']},
+ {id:'wood',name:'초록 요람',en:'Green Cradle',x:126,y:206,desc:'고목 위에 나무집 마을이 얹힌 이끼와 반딧불의 숲. 감정에 가장 솔직한 종족이 살아요. 고목들이 조금씩 시들어 가고 있어요.',want:'꽃지기가 머물러 시들어 가는 고목들을 다시 살려 주길 바라요.',people:['okren','sorel']}
 ];
 
 function img(src,alt,fallback,cls=''){return `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls}" loading="lazy" decoding="async" onerror="this.outerHTML=decodeURIComponent('${encodeURIComponent(fallback)}')">`}
@@ -506,7 +536,7 @@ function tone(fr,d=.4,v=.02,type='sine',when=0){if(!actx)return;const o=actx.cre
 function sfx(k){if(!actx)return;try{if(k==='page'){const b=actx.createBuffer(1,actx.sampleRate*.25,actx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2)*.5;const s=actx.createBufferSource(),f=actx.createBiquadFilter(),gg=actx.createGain();f.type='bandpass';f.frequency.value=2400;gg.gain.value=.08;s.buffer=b;s.connect(f).connect(gg).connect(actx.destination);s.start()}else if(k==='voice'){[784,1047,1319].forEach((n,i)=>tone(n,.7,.012,'sine',i*.09))}else if(k==='reveal'){[523,659,784,988,1175].forEach((n,i)=>tone(n,.9,.01,'sine',i*.07))}else if(k==='open'){[392,523,659,784].forEach((n,i)=>tone(n,.8,.014,'sine',i*.1))}else tone(880,.15,.01)}catch{}}
 
 const ORN=`<svg class="divider" viewBox="0 0 200 30" aria-hidden="true"><path d="M8 15C40 15 56 8 78 12M192 15C160 15 144 8 122 12" stroke="currentColor" stroke-width=".8" fill="none"/><path d="M78 12c-6-6-2-12 4-8M122 12c6-6 2-12-4-8" stroke="currentColor" stroke-width=".8" fill="none"/><g transform="translate(100 15) scale(.55)"><path d="${BF_PATH}" fill="currentColor"/></g></svg>`;
-const OF={high:'of the High Court',wood:'of the Old Wood',dark:'of the Crystal Hollow',moon:'of the Lunar Spire',sea:'of the Pearl Harbor'};
+const OF={high:'of the Silvermoon Court',wood:'of the Green Cradle',dark:'of the Crystal Hollow',moon:'of the Moonshadow Spire',sea:'of the Tidal Isles'};
 const arrowL='<svg viewBox="0 0 40 28"><path d="M38 14H6M14 5L5 14l9 9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="24" cy="14" r="2" fill="currentColor"/></svg>';
 const arrowR='<svg viewBox="0 0 40 28"><path d="M2 14h32M26 5l9 9-9 9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="16" cy="14" r="2" fill="currentColor"/></svg>';
 
@@ -559,7 +589,7 @@ function openElf(id,ev){const c=getC(id);if(!c)return;curElf=id;const r=ev&&ev.c
  <article><span class="d-of">${OF[c.tribe]}</span><h2 class="d-name glowtext">${esc(c.name)}</h2><div class="d-job">${esc(c.job)}</div>
  <dl class="facts"><dt>나이</dt><dd>${c.age}세</dd><dt>키</dt><dd>${c.height}cm</dd><dt>호칭</dt><dd>${esc(c.nickname)}</dd><dt>좋아함</dt><dd>${esc(c.likes)}</dd><dt>싫어함</dt><dd>${esc(c.dislikes)}</dd></dl>
  <blockquote class="quote glowtext">${esc(QUOTE[c.id])}</blockquote>
- <div class="blk"><h4>성격</h4><p>${esc(c.personality)}</p></div><div class="blk"><h4>외형</h4><p>${esc(c.appearance)}</p></div><div class="blk"><h4>말투</h4><p>${esc(c.voice)}</p></div><div class="blk"><h4>그가 바라는 것</h4><p>${esc(c.goal)}</p></div><div class="blk"><h4>마음이 기우는 순간</h4><p>${esc(c.attraction)}</p></div>
+ <div class="blk"><h4>성격</h4><p>${esc(c.personality)}</p></div><div class="blk"><h4>외형</h4><p>${esc(c.appearance)}</p></div>${DAILY[c.id]?`<div class="blk"><h4>평소의 그</h4><dl class="facts daily"><dt>차림</dt><dd>${esc(DAILY[c.id].outfit)}</dd><dt>하루</dt><dd>${esc(DAILY[c.id].day)}</dd><dt>취미</dt><dd>${esc(DAILY[c.id].hobby)}</dd><dt>버릇</dt><dd>${esc(DAILY[c.id].habit)}</dd><dt>연애관</dt><dd>${esc(DAILY[c.id].love)}</dd>${DAILY[c.id].fam?`<dt>가족·주변</dt><dd>${esc(DAILY[c.id].fam)}</dd>`:''}</dl></div>`:''}<div class="blk"><h4>말투</h4><p>${esc(c.voice)}</p></div><div class="blk"><h4>그가 바라는 것</h4><p>${esc(c.goal)}</p></div><div class="blk"><h4>마음이 기우는 순간</h4><p>${esc(c.attraction)}</p></div>
  <div class="blk"><h4>관계의 실</h4><div class="rels">${out.map(x=>`<div><b data-elf="${x[1]}">${getC(x[1]).name}</b><span>${esc(x[2])}</span></div>`).join('')}</div></div>
  <div class="sealed"><span class="wax">${c.icon}</span><b class="glowtext">봉인된 기록</b><p>${esc(HINT[c.id])}</p><small>관계가 깊어지면, 그가 직접 일부를 들려줄지도 몰라요.</small></div>
  <div class="d-cta"><button class="btn-iron" data-play>${esc(c.name)}를 만나러</button></div></article></div>
@@ -568,21 +598,29 @@ function openElf(id,ev){const c=getC(id);if(!c)return;curElf=id;const r=ev&&ev.c
 function closeElf(){if(!$('detail').classList.contains('open'))return;$('detail').classList.remove('open');curElf=null;setScene(tabScene())}
 
 /* ---------- world ---------- */
-function mountWorld(){if($('worldWrap').dataset.done)return;setTimeout(()=>{const th=$('treeHero');if(th&&th.querySelector('img'))th.classList.add('wide')},0);$('worldWrap').dataset.done=1;setTimeout(startFilm,0);const si=Math.floor(new Date().getMonth()/3);
+function mountWorld(){if($('worldWrap').dataset.done)return;setTimeout(()=>{const th=$('treeHero');if(th&&th.querySelector('img'))th.classList.add('wide')},0);$('worldWrap').dataset.done=1;const si=Math.floor(new Date().getMonth()/3);
  $('worldWrap').innerHTML=`<div class="sec-head"><span class="sc">the world tree</span><h2 class="glowtext">세계수</h2></div>
  <div class="tree-hero" id="treeHero">${img(SITE.img.tree,'세계수',willowSVG(9))}</div>
  <button class="whisper" id="whisper"><span class="voice" id="voiceWord">${VOICES[0]}</span><small>세계수의 목소리 · 꽃지기에게만 들려요 · 눌러 보세요</small></button>
- <div class="prose"><p>세계수가 잠든 뒤, 엘프들은 다섯 종족으로 갈라졌다. 수백 년이 흐르고, 다른 세계에서 온 단 한 사람이 정원에 발을 디딘 순간 세계수에 꽃이 피었다.</p><p>엘프들은 그 사람을 <b>꽃지기</b>라 부른다. 꽃지기는 세계수와 이어져 엘프의 말을 알아듣고, 꽃지기의 말도 엘프어로 들린다. 세계수의 목소리는 오직 꽃지기에게만 들리고, 그 뜻은 스스로 찾아야 한다.</p><p>숲마다 두 명씩, 열 명의 사절이 중립의 땅인 뿌리의 정원에 모였다. 겉으로는 함께 꽃지기를 보좌하지만, 속으로는 축복을 제 숲으로 데려가려 서로를 견제한다.</p></div>
- ${(SITE.video||[]).length?`<div class="film"><video id="film" muted playsinline autoplay preload="metadata"></video></div><p class="film-cap">움직이는 정원</p>`:''}
+ <div class="prose"><p>세계수가 잠든 뒤, 엘프들은 다섯 종족으로 갈라졌다. 수백 년이 흐르고, 어디서 왔는지 아무도 모르는 단 한 사람이 정원에 나타난 순간 세계수에 꽃이 피었다.</p><p>엘프들은 그 사람을 <b>꽃지기</b>라 부른다. 꽃지기는 세계수와 이어져 엘프의 말을 알아듣고, 꽃지기의 말도 엘프어로 들린다. 세계수의 목소리는 오직 꽃지기에게만 들리고, 그 뜻은 스스로 찾아야 한다.</p><p>숲마다 두 명씩, 열 명의 사절이 중립의 땅인 뿌리의 정원에 모였다. 겉으로는 함께 꽃지기를 보좌하지만, 속으로는 축복을 제 숲으로 데려가려 서로를 견제한다.</p><p>한낮이면 열 명이 세계수 아래 모여 <b>청문</b>을 연다. 각 숲이 세계수에게 묻고, 꽃지기가 그 대답을 전하는 자리. 그 말이 진짜 세계수의 뜻인지는 꽃지기만 안다.</p></div>
+ ${ORN}<div class="sec-head"><span class="sc">the flowerkeeper</span><h2 class="glowtext" style="font-size:36px">꽃지기가 하는 일</h2></div>
+ <div class="keeper"><div><b>✿ 세계수와 이어진 사람</b><p>세계수의 목소리는 오직 꽃지기에게만 들려요. 꽃지기의 감정에 따라 세계수의 꽃이 피고, 색이 바뀌어요.</p></div><div><b>✿ 청문의 전달자</b><p>한낮이면 다섯 숲이 세계수에게 묻고, 꽃지기가 그 대답을 전해요. 그 말이 진짜인지는 꽃지기만 알아요.</p></div><div><b>✿ 축복이 가는 곳</b><p>꽃지기가 머물고 마음을 준 숲으로 세계수의 뿌리와 꽃이 뻗어요. 그 숲이 살아나요. 그래서 다섯 숲은 꽃지기를 제 숲으로 데려가고 싶어 해요.</p></div><div class="warn"><b>✿ 꽃지기가 떠난다면</b><p>꽃이 시들고, 세계수는 다시 잠들지도 몰라요. 확실히 아는 이는 없어요. 그래서 모두가 꽃지기가 여기 남아 주길 바라요.</p></div></div>
  ${ORN}<div class="sec-head"><span class="sc">five forests</span><h2 class="glowtext" style="font-size:36px">다섯 숲</h2></div>
- <div class="forests">${PLACES.slice(1).map(p=>{const T=TRIBES[p.id];return `<div class="forest" style="--tc:${T.c}"><span class="strip">${img(SITE.img.place(p.id),p.name,`<span class="g" style="display:grid;place-items:center;height:100%">${T.s}</span>`)}</span><h3>${T.n}<small>${p.name}</small></h3><p>${p.desc}</p><div class="who">${p.people.map(id=>`<button data-elf="${id}" style="--tc:${T.c}">${getC(id).name}</button>`).join('')}</div></div>`}).join('')}</div>
+ <div class="forests">${PLACES.slice(1).map(p=>{const T=TRIBES[p.id];return `<div class="forest" style="--tc:${T.c}"><span class="strip">${img(SITE.img.place(p.id),p.name,`<span class="g" style="display:grid;place-items:center;height:100%">${T.s}</span>`)}</span><h3>${T.n}<small>${p.name}</small></h3><p>${p.desc}</p>${LORE[p.id]?`<dl class="lore"><dt>마법</dt><dd>${LORE[p.id].magic}</dd><dt>기질</dt><dd>${LORE[p.id].trait}</dd><dt>식탁</dt><dd>${LORE[p.id].food}</dd><dt>정령</dt><dd>${LORE[p.id].spirit}</dd></dl>${LORE[p.id].note?`<p class="note">${LORE[p.id].note}</p>`:''}`:''}${p.want?`<p class="want"><b>꽃지기에게 바라는 것</b>${p.want}</p>`:''}<div class="who">${p.people.map(id=>`<button data-elf="${id}" style="--tc:${T.c}">${getC(id).name}</button>`).join('')}</div></div>`}).join('')}</div>
+ ${ORN}<div class="sec-head"><span class="sc">life in the garden</span><h2 class="glowtext" style="font-size:36px">정원의 하루</h2><p>세계수를 둘러싸고 다섯 숲 양식의 별채가 있어요. 사절 열 명과 꽃지기가 함께 지내요.</p></div>
+ <div class="lodges">${PLACES.slice(1).map(p=>{const T=TRIBES[p.id];return `<div style="--tc:${T.c}"><b>${T.s} ${T.n}</b><span>${LORE[p.id].lodge}</span></div>`}).join('')}<div style="--tc:#f4e59a"><b>✿ 함께 쓰는 곳</b><span>공용 식당(요리는 주로 오크렌) · 온실</span></div></div>
+ <div class="dayline"><div><i>아침</i><b>하이 · 우드 · 바다</b><span>일찍 일어나는 숲들</span></div><div class="noon"><i>한낮</i><b>청문</b><span>열 명이 모두 모여 세계수의 말을 듣는 시간</span></div><div><i>밤</i><b>다크 · 문</b><span>밤에 깨어 있는 숲들</span></div></div>
+ <p class="gnote">정원엔 반딧불 요정과 꽃 정령이 들락거려요. 숲마다 사는 정령들은 작고 시끄럽고 호기심이 많아서, 엘프들의 연애를 방해하거나 고자질하기도 해요. 식성이 제각각이라 식탁에서 부딪치는 것도 일상이에요. 꽃지기가 고향 음식을 그리워하면, 오크렌이 어설프게 따라 만들어 볼지도 몰라요.</p>
+ ${ORN}<div class="sec-head"><span class="sc">between the forests</span><h2 class="glowtext" style="font-size:36px">숲과 숲 사이</h2></div>
+ <div class="trel">${TRIBE_REL.map(r=>`<div><b>${r[0]}</b><em>↔</em><b>${r[1]}</b><span>${r[2]}</span></div>`).join('')}</div>
+ <div class="pops"><h4>종족 규모</h4>${['wood','sea','high','dark','moon'].map(k=>{const T=TRIBES[k],n=LORE[k].pop;return `<div style="--tc:${T.c}"><span>${T.n}</span><i style="width:${Math.max(3,n/80000*100)}%"></i><em>${n>=10000?n/10000+'만':n/1000+'천'}</em></div>`}).join('')}</div>
+ <div class="beyond"><b>바다 건너</b><p>인간 왕국은 바다 건너 멀리 있어요. 엘프와의 교류는 바다엘프의 교역뿐이에요. 진주상단은 교역 중에 인간 왕국에 배신당한 일이 있어 앙금이 남았고, 다른 숲은 인간을 거의 몰라요. 숲의 마수들은 대체로 온순하고, 길들인 것도 있어요.</p></div>
  ${ORN}<div class="sec-head"><span class="sc">the calendar</span><h2 class="glowtext" style="font-size:36px">樹曆</h2><p>한 달은 서른 날. 하루는 여러 번의 대화에 걸쳐 흘러요.</p></div>
  <div class="seasons">${SEASONS.map((s,i)=>`<div class="season ${i===si?'now':''}"><b>${s[0]}</b><span>${s[1].replace(/ · /g,'<br>')}</span></div>`).join('')}</div>
  ${ORN}<div class="sec-head"><span class="sc">for a new keeper</span><h2 class="glowtext" style="font-size:36px">처음 온 꽃지기에게</h2></div>
  <div class="guide">${GUIDE.map((g,i)=>`<div><b>${g[0]}</b><p>${g[1]}</p><button class="sample" data-copy="${i}"><span>${esc(g[2])}</span><i>베끼기</i></button></div>`).join('')}</div>
  <div style="text-align:center;margin-top:46px"><button class="btn-iron" data-play>정원으로 들어가기</button></div>`}
 
-function startFilm(){const v=$('film'),list=SITE.video||[];if(!v||!list.length)return;let k=0;const play=()=>{v.src=list[k];v.play().catch(()=>{})};v.addEventListener('ended',()=>{k=(k+1)%list.length;play()});v.addEventListener('error',()=>v.closest('.film')?.remove());play()}
 /* ---------- map ---------- */
 function mountMap(){if(!$('mapWrap').dataset.done){$('mapWrap').dataset.done=1;$('mapWrap').innerHTML=`<div class="sec-head"><span class="sc">a map in the mist</span><h2 class="glowtext">다섯 숲 지도</h2><p>안개 낀 곳을 누르면 안개가 걷혀요. 밝혀진 곳을 누르면 그 숲의 풍경과 사절을 만날 수 있어요.</p></div><div class="map-wrap wide" id="mapWrapIn"><div><div class="mapbox wide" id="mapbox"><img src="${SITE.img.map}" alt="다섯 숲 지도" onerror="window.__mapFallback&&window.__mapFallback()">${mapSVGWide()}</div><div class="map-legend"><span>밝혀진 땅 <b id="placeCount">${state.places.length}</b> / 6</span><span>안개 속을 눌러 보세요</span></div></div><div id="placeCard"></div></div>`}$('placeCard').innerHTML=placeCard(state.lastPlace||'garden');setScene(tabScene())}
 const MAPPOS={garden:[1240,470],high:[340,370],wood:[1880,230],dark:[1800,590],sea:[2060,880],moon:[745,930]};
@@ -590,7 +628,7 @@ window.__mapFallback=()=>{const mb=$('mapbox');if(!mb)return;mb.classList.remove
 function mapSVGWide(){const holes=PLACES.map(p=>{const [x,y]=MAPPOS[p.id];return `<ellipse class="fog-hole" data-hole="${p.id}" cx="${x}" cy="${y}" rx="${state.places.includes(p.id)?380:0}" ry="${state.places.includes(p.id)?300:0}" fill="#000" filter="url(#softW)"/>`}).join('');
  const pins=PLACES.map(p=>{const [x,y]=MAPPOS[p.id],on=state.places.includes(p.id);return `<g class="pin ${on?'':'locked'}" data-place="${p.id}" tabindex="0" role="button" aria-label="${on?p.name:'안개에 덮인 곳'}"><circle class="bg" cx="${x}" cy="${y}" r="40"/><text x="${x}" y="${y+14}">${on?(p.id==='garden'?'✤':TRIBES[p.id].s):'?'}</text>${on?`<text class="lbl" x="${x}" y="${y+104}">${p.name}</text>`:''}</g>`}).join('');
  return `<svg viewBox="0 0 2432 1152" preserveAspectRatio="none"><defs><filter id="softW" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter><mask id="fogMaskW"><rect width="2432" height="1152" fill="#fff"/>${holes}</mask><radialGradient id="fogW" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#fbf8ff"/><stop offset="1" stop-color="#dcd6ec"/></radialGradient></defs><rect width="2432" height="1152" fill="url(#fogW)" opacity=".9" mask="url(#fogMaskW)"/>${pins}</svg>`}
-function placeCard(id){const p=PLACES.find(x=>x.id===id);return `<article class="placecard"><div class="ph">${img(SITE.img.place(p.id),p.name,`<span class="glyph">${p.id==='garden'?'✤':TRIBES[p.id].s}</span>`)}</div><h3 class="glowtext">${p.name}<small>${p.en}</small></h3><p>${p.desc}</p><div class="envoys">${(p.people.length?p.people:CHARACTERS.map(c=>c.id)).map(pid=>{const c=getC(pid);return `<button class="envoy" style="--tc:${tc(c)}" data-elf="${pid}"><i>${c.icon}</i>${c.name}</button>`}).join('')}</div></article>`}
+function placeCard(id){const p=PLACES.find(x=>x.id===id);return `<article class="placecard"><div class="ph">${img(SITE.img.place(p.id),p.name,`<span class="glyph">${p.id==='garden'?'✤':TRIBES[p.id].s}</span>`)}</div><h3 class="glowtext">${p.name}<small>${p.en}</small></h3><p>${p.desc}</p>${p.want?`<p class="want"><b>꽃지기에게 바라는 것</b>${p.want}</p>`:''}<div class="envoys">${(p.people.length?p.people:CHARACTERS.map(c=>c.id)).map(pid=>{const c=getC(pid);return `<button class="envoy" style="--tc:${tc(c)}" data-elf="${pid}"><i>${c.icon}</i>${c.name}</button>`}).join('')}</div></article>`}
 function selectPlace(id){if(!state.places.includes(id)){state.places.push(id);save();const hole=document.querySelector(`[data-hole="${id}"]`);if(hole)requestAnimationFrame(()=>{hole.setAttribute('rx',380);hole.setAttribute('ry',300)});sfx('reveal');toast(`안개가 걷혔어요 · ${PLACES.find(p=>p.id===id).name}`);
   setTimeout(()=>{const pin=document.querySelector(`.pin[data-place="${id}"]`);if(pin){const p=PLACES.find(x=>x.id===id);pin.classList.remove('locked');pin.querySelector('text').textContent=TRIBES[id]?TRIBES[id].s:'✤';const [mx,my]=MAPPOS[id];pin.insertAdjacentHTML('beforeend',`<text class="lbl" x="${mx}" y="${my+104}">${p.name}</text>`)}$('placeCount').textContent=state.places.length},500)}else sfx('tap');
  state.lastPlace=id;save();$$('.pin').forEach(p=>p.classList.toggle('sel',p.dataset.place===id));$('placeCard').innerHTML=placeCard(id);setScene(id);$('placeCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
@@ -619,14 +657,16 @@ function startPlay(){sfx('tap');if(/^https?:\/\//i.test(SITE.crackLink))window.o
 
 /* ---------- entry ---------- */
 function applyArt(){$('tomeTitle').innerHTML=img(SITE.img.logo,SITE.title,esc(SITE.title));$('doorL').innerHTML=gateDoorSVG();$('doorR').innerHTML=gateDoorSVG();$('willowBg').innerHTML=willowSVG(3,{bf:false});$('brandTitle').textContent=SITE.title;document.title=SITE.title;
- if(SITE.img.cover){const im=new Image();im.onload=()=>{const w=$('world');w.classList.add('has-img');w.style.backgroundImage=`url("${SITE.img.cover}")`};im.src=SITE.img.cover}}
-function enter(){ensureAudio();sfx('open');$('gate').classList.add('open');
- setTimeout(()=>{$('cover').classList.add('leave');setTimeout(()=>{$('cover').classList.add('hidden');$('cover').classList.remove('leave');$('gate').classList.remove('open');if(!state.name)showSign();else openShell()},reduced?10:1000)},reduced?10:1300)}
+ /* 커버 그림은 입구 영상 포스터로만 사용 — 안쪽 배경에는 쓰지 않음 */}
+function enter(){ensureAudio();sfx('open');$('gate').classList.add('open');const cvid=$('coverVid');
+ setTimeout(()=>{$('cover').classList.add('leave');setTimeout(()=>{$('cover').classList.add('hidden');$('cover').classList.remove('leave');$('gate').classList.remove('open');try{cvid.pause();cvid.removeAttribute('src');cvid.load();cvid.remove()}catch(_){}if(!state.name)showSign();else openShell()},reduced?10:1000)},reduced?10:1300)}
 function showSign(){$('sign').classList.remove('hidden');const f=$('signForm'),inp=$('signIn');
  const go=()=>{const v=inp.value.trim();if(!v){inp.placeholder='이름을 적어 주세요';inp.focus();return}inp.blur();state.name=v.slice(0,12);save();sfx('voice');$('signVoice').innerHTML=`<span class="voice">따뜻해.</span>`;setTimeout(()=>$('signVoice').insertAdjacentHTML('beforeend',`<br><br><span class="voice">${esc(state.name)}.</span>`),900);setTimeout(()=>{$('sign').classList.add('hidden');openShell()},2400)};
  f.onsubmit=e=>{e.preventDefault();go()};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}}}
 function openShell(){$('shell').classList.remove('hidden');$('brandName').textContent=`꽃지기 ${state.name}`;renderTabs();buildMeadow();let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(_){}const ch=getC(h);setTab(ch?'elves':(TABS.find(t=>t[0]===h)?h:state.tab));if(ch)setTimeout(()=>openElf(ch.id),450)}
 $('openGate').addEventListener('click',()=>enter());
+/* ---------- cover video (two clips take turns) ---------- */
+(()=>{const v=$('coverVid');const list=SITE.video||[];if(!v||!list.length||reduced){v&&v.remove();return}let k=0;const play=()=>{v.src=list[k];v.play().then(()=>v.classList.add('on')).catch(()=>v.classList.add('on'))};v.addEventListener('ended',()=>{v.classList.remove('on');setTimeout(()=>{k=(k+1)%list.length;play()},700)});v.addEventListener('error',()=>{v.remove()});play()})();
 
 /* ---------- audio ---------- */
 const audio=$('audio');let trackIdx=0,playing=false;

@@ -120,9 +120,9 @@ body.scened .willow-bg,body.scened .aura,body.scened .ground{opacity:0!important
 .banners img{width:100%;display:block;aspect-ratio:1536/500;object-fit:cover;transition:transform 1.2s ease,filter .6s}
 .banners button:hover img,.banners button:focus-visible img{transform:scale(1.035);filter:brightness(1.06)}
 .banners .bh{font:12px var(--serif);color:#9fb6a5;text-align:center;margin:0 0 -4px;letter-spacing:.08em}
-#coverVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1.6s ease}
-#coverVid.on{opacity:.6}
-#cover::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 50%,#06100a55 0%,#06100ad9 100%)}
+.film{max-width:900px;margin:34px auto 6px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px #f2ffd633,0 14px 34px #0007;background:#0d1a12}
+.film video{width:100%;display:block;aspect-ratio:1704/1152;object-fit:cover}
+.film-cap{text-align:center;font:12px var(--serif);color:#9fb6a5;letter-spacing:.08em;margin:8px 0 0}
 .roster button{border:0;border-bottom:1px solid transparent;background:none;padding:6px 2px;font:16px var(--title);color:var(--muted);transition:.25s}
 .roster button i{font-style:normal;color:var(--tc);margin-right:6px;text-shadow:0 0 8px var(--tc)}
 .roster button:hover{color:var(--glow);border-color:var(--tc)}
@@ -277,7 +277,6 @@ body.scened .willow-bg,body.scened .aura,body.scened .ground{opacity:0!important
 <div class="grain" aria-hidden="true"></div>
 
 <section id="cover" aria-label="입구">
- <video id="coverVid" muted playsinline autoplay preload="auto" poster="assets/img/cover.webp" aria-hidden="true"></video>
  <div class="cover-title"><span class="c-script">the garden of the world tree</span><h1 id="tomeTitle">뿌리의 정원</h1><span class="c-hand">다섯 숲, 열 명의 엘프</span></div>
  <div class="gate" id="gate"><div class="gate-glow"></div><div class="door l" id="doorL"></div><div class="door r" id="doorR"></div></div>
  <div class="cover-acts">
@@ -386,7 +385,7 @@ const SITE={
  crackLink:'https://share.crack.wrtn.ai/gqluxcx',                       // 크랙 작품 주소
  img:{
   logo:'assets/img/logo.png',
-  cover:'assets/img/cover.webp',
+  cover:'',                           // 전체 배경 그림 (비우면 기본 정원 배경)
   map:'assets/img/map.webp',
   tree:'assets/img/places/garden.webp',
   elf:id=>`assets/img/elves/${id}.webp`,
@@ -569,11 +568,12 @@ function openElf(id,ev){const c=getC(id);if(!c)return;curElf=id;const r=ev&&ev.c
 function closeElf(){if(!$('detail').classList.contains('open'))return;$('detail').classList.remove('open');curElf=null;setScene(tabScene())}
 
 /* ---------- world ---------- */
-function mountWorld(){if($('worldWrap').dataset.done)return;setTimeout(()=>{const th=$('treeHero');if(th&&th.querySelector('img'))th.classList.add('wide')},0);$('worldWrap').dataset.done=1;const si=Math.floor(new Date().getMonth()/3);
+function mountWorld(){if($('worldWrap').dataset.done)return;setTimeout(()=>{const th=$('treeHero');if(th&&th.querySelector('img'))th.classList.add('wide')},0);$('worldWrap').dataset.done=1;setTimeout(startFilm,0);const si=Math.floor(new Date().getMonth()/3);
  $('worldWrap').innerHTML=`<div class="sec-head"><span class="sc">the world tree</span><h2 class="glowtext">세계수</h2></div>
  <div class="tree-hero" id="treeHero">${img(SITE.img.tree,'세계수',willowSVG(9))}</div>
  <button class="whisper" id="whisper"><span class="voice" id="voiceWord">${VOICES[0]}</span><small>세계수의 목소리 · 꽃지기에게만 들려요 · 눌러 보세요</small></button>
  <div class="prose"><p>세계수가 잠든 뒤, 엘프들은 다섯 종족으로 갈라졌다. 수백 년이 흐르고, 다른 세계에서 온 단 한 사람이 정원에 발을 디딘 순간 세계수에 꽃이 피었다.</p><p>엘프들은 그 사람을 <b>꽃지기</b>라 부른다. 꽃지기는 세계수와 이어져 엘프의 말을 알아듣고, 꽃지기의 말도 엘프어로 들린다. 세계수의 목소리는 오직 꽃지기에게만 들리고, 그 뜻은 스스로 찾아야 한다.</p><p>숲마다 두 명씩, 열 명의 사절이 중립의 땅인 뿌리의 정원에 모였다. 겉으로는 함께 꽃지기를 보좌하지만, 속으로는 축복을 제 숲으로 데려가려 서로를 견제한다.</p></div>
+ ${(SITE.video||[]).length?`<div class="film"><video id="film" muted playsinline autoplay preload="metadata"></video></div><p class="film-cap">움직이는 정원</p>`:''}
  ${ORN}<div class="sec-head"><span class="sc">five forests</span><h2 class="glowtext" style="font-size:36px">다섯 숲</h2></div>
  <div class="forests">${PLACES.slice(1).map(p=>{const T=TRIBES[p.id];return `<div class="forest" style="--tc:${T.c}"><span class="strip">${img(SITE.img.place(p.id),p.name,`<span class="g" style="display:grid;place-items:center;height:100%">${T.s}</span>`)}</span><h3>${T.n}<small>${p.name}</small></h3><p>${p.desc}</p><div class="who">${p.people.map(id=>`<button data-elf="${id}" style="--tc:${T.c}">${getC(id).name}</button>`).join('')}</div></div>`}).join('')}</div>
  ${ORN}<div class="sec-head"><span class="sc">the calendar</span><h2 class="glowtext" style="font-size:36px">樹曆</h2><p>한 달은 서른 날. 하루는 여러 번의 대화에 걸쳐 흘러요.</p></div>
@@ -582,6 +582,7 @@ function mountWorld(){if($('worldWrap').dataset.done)return;setTimeout(()=>{cons
  <div class="guide">${GUIDE.map((g,i)=>`<div><b>${g[0]}</b><p>${g[1]}</p><button class="sample" data-copy="${i}"><span>${esc(g[2])}</span><i>베끼기</i></button></div>`).join('')}</div>
  <div style="text-align:center;margin-top:46px"><button class="btn-iron" data-play>정원으로 들어가기</button></div>`}
 
+function startFilm(){const v=$('film'),list=SITE.video||[];if(!v||!list.length)return;let k=0;const play=()=>{v.src=list[k];v.play().catch(()=>{})};v.addEventListener('ended',()=>{k=(k+1)%list.length;play()});v.addEventListener('error',()=>v.closest('.film')?.remove());play()}
 /* ---------- map ---------- */
 function mountMap(){if(!$('mapWrap').dataset.done){$('mapWrap').dataset.done=1;$('mapWrap').innerHTML=`<div class="sec-head"><span class="sc">a map in the mist</span><h2 class="glowtext">다섯 숲 지도</h2><p>안개 낀 곳을 누르면 안개가 걷혀요. 밝혀진 곳을 누르면 그 숲의 풍경과 사절을 만날 수 있어요.</p></div><div class="map-wrap wide" id="mapWrapIn"><div><div class="mapbox wide" id="mapbox"><img src="${SITE.img.map}" alt="다섯 숲 지도" onerror="window.__mapFallback&&window.__mapFallback()">${mapSVGWide()}</div><div class="map-legend"><span>밝혀진 땅 <b id="placeCount">${state.places.length}</b> / 6</span><span>안개 속을 눌러 보세요</span></div></div><div id="placeCard"></div></div>`}$('placeCard').innerHTML=placeCard(state.lastPlace||'garden');setScene(tabScene())}
 const MAPPOS={garden:[1240,470],high:[340,370],wood:[1880,230],dark:[1800,590],sea:[2060,880],moon:[745,930]};
@@ -618,16 +619,14 @@ function startPlay(){sfx('tap');if(/^https?:\/\//i.test(SITE.crackLink))window.o
 
 /* ---------- entry ---------- */
 function applyArt(){$('tomeTitle').innerHTML=img(SITE.img.logo,SITE.title,esc(SITE.title));$('doorL').innerHTML=gateDoorSVG();$('doorR').innerHTML=gateDoorSVG();$('willowBg').innerHTML=willowSVG(3,{bf:false});$('brandTitle').textContent=SITE.title;document.title=SITE.title;
- const im=new Image();im.onload=()=>{const w=$('world');w.classList.add('has-img');w.style.backgroundImage=`url("${SITE.img.cover}")`};im.src=SITE.img.cover}
-function enter(){ensureAudio();sfx('open');$('gate').classList.add('open');const cvid=$('coverVid');
- setTimeout(()=>{$('cover').classList.add('leave');setTimeout(()=>{$('cover').classList.add('hidden');$('cover').classList.remove('leave');$('gate').classList.remove('open');try{cvid.pause()}catch(_){}if(!state.name)showSign();else openShell()},reduced?10:1000)},reduced?10:1300)}
+ if(SITE.img.cover){const im=new Image();im.onload=()=>{const w=$('world');w.classList.add('has-img');w.style.backgroundImage=`url("${SITE.img.cover}")`};im.src=SITE.img.cover}}
+function enter(){ensureAudio();sfx('open');$('gate').classList.add('open');
+ setTimeout(()=>{$('cover').classList.add('leave');setTimeout(()=>{$('cover').classList.add('hidden');$('cover').classList.remove('leave');$('gate').classList.remove('open');if(!state.name)showSign();else openShell()},reduced?10:1000)},reduced?10:1300)}
 function showSign(){$('sign').classList.remove('hidden');const f=$('signForm'),inp=$('signIn');
  const go=()=>{const v=inp.value.trim();if(!v){inp.placeholder='이름을 적어 주세요';inp.focus();return}inp.blur();state.name=v.slice(0,12);save();sfx('voice');$('signVoice').innerHTML=`<span class="voice">따뜻해.</span>`;setTimeout(()=>$('signVoice').insertAdjacentHTML('beforeend',`<br><br><span class="voice">${esc(state.name)}.</span>`),900);setTimeout(()=>{$('sign').classList.add('hidden');openShell()},2400)};
  f.onsubmit=e=>{e.preventDefault();go()};inp.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go()}}}
 function openShell(){$('shell').classList.remove('hidden');$('brandName').textContent=`꽃지기 ${state.name}`;renderTabs();buildMeadow();let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(_){}const ch=getC(h);setTab(ch?'elves':(TABS.find(t=>t[0]===h)?h:state.tab));if(ch)setTimeout(()=>openElf(ch.id),450)}
 $('openGate').addEventListener('click',()=>enter());
-/* ---------- cover video (two clips take turns) ---------- */
-(()=>{const v=$('coverVid');const list=SITE.video||[];if(!v||!list.length||reduced){v&&v.remove();return}let k=0;const play=()=>{v.src=list[k];v.play().then(()=>v.classList.add('on')).catch(()=>v.classList.add('on'))};v.addEventListener('ended',()=>{v.classList.remove('on');setTimeout(()=>{k=(k+1)%list.length;play()},700)});v.addEventListener('error',()=>{v.remove()});play()})();
 
 /* ---------- audio ---------- */
 const audio=$('audio');let trackIdx=0,playing=false;
